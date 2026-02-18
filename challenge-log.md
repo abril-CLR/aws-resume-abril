@@ -9,21 +9,44 @@
 ## Día 1 - Martes 18 de Febrero
 
 ### ✅ Completado
-- Creé repositorio en GitHub: `aws-resume-abril`
-- Subí mi CV en PDF al repositorio
-- Cloné el repositorio localmente
-- Creé estructura básica del website (index.html + style.css)
+
+#### Fase 1: Website (Tiempo: ~30 min)
+- **13:00-13:10** Creé repositorio en GitHub: `aws-resume-abril`
+- **13:10-13:15** Subí mi CV en PDF al repositorio, cloné repo localmente
+- **13:15-13:30** Creé estructura básica del website (index.html + style.css + challenge-log.md)
+- **13:30** Push a GitHub exitoso
+
+**Traba encontrada:** Credenciales de AWS - necesité solicitar acceso a cuenta Sandbox
+**Solución:** Luis me dio acceso a la cuenta Sandbox (007242755187)
+
+#### Fase 2: S3 (Tiempo: ~10 min) ✅
+- **13:35-13:40** Creé S3 bucket: `abril-resume-website` en us-east-1
+  - Block Public Access: ✅ Activado (privado)
+  - Encryption: SSE-S3 (default)
+- **13:40-13:45** Subí archivos a S3: index.html y style.css
+
+#### Fase 3: CloudFront (Tiempo: ~20 min) ✅
+- **13:45-13:55** Creé CloudFront distribution con OAC
+  - Distribution ID: E1Z5S26EKQQHQC
+  - URL: https://dj4feeq8z3amp.cloudfront.net
+  - Default root object: index.html
+  - Security: WAF protections enabled (monitor mode)
+- **13:55-14:00** Bucket policy configurado automáticamente (OAC)
+- **14:05** ✅ Website funcionando en CloudFront con HTTPS!
 
 ### 📝 Notas y Aprendizajes
 
 **¿Qué aprendí hoy?**
-- [Agregar aquí lo que vayas aprendiendo]
+- Git básico: clone, add, commit, push
+- Estructura básica de HTML + CSS
+- AWS tiene cuentas y necesitas permisos específicos para acceder
 
 **¿Qué fue difícil?**
-- [Agregar aquí los desafíos que enfrentaste]
+- Acceso inicial a AWS (resuelto)
 
 **¿Qué preguntas tengo?**
-- [Agregar aquí dudas que surjan]
+- ¿Qué es exactamente S3 y por qué lo necesitamos?
+- ¿Por qué el bucket debe ser privado si es un website público?
 
 ---
 
